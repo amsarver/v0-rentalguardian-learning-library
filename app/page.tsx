@@ -6,6 +6,9 @@ import { PresentationCard } from '@/components/presentation-card'
 import { PresentationViewer } from '@/components/presentation-viewer'
 import { ChatWidget } from '@/components/chat-widget'
 import { QASection } from '@/components/qa-section'
+import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
+import { LibraryHero } from '@/components/library-hero'
 import { CATEGORIES, resolveCategory, resolveOrder, type CategoryId } from '@/lib/categories'
 import { STATIC_RESOURCES } from '@/lib/static-resources'
 
@@ -91,198 +94,165 @@ export default function LearningLibraryPage() {
     fetchPresentations()
   }, [fetchPresentations])
 
+  const counts = CATEGORIES.reduce<Partial<Record<CategoryId, number>>>((acc, category) => {
+    acc[category.id] = presentations.filter((p) => (p.category ?? 'damage') === category.id).length
+    return acc
+  }, {})
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
-      <header className="bg-[#1D3E6E] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/RentalGuardian_Logo__Horizontal_White_BI-YrZrnDozzIs6EWlGh5FC05rHdFv4xH.png"
-                alt="RentalGuardian"
-                className="h-12 w-auto"
-              />
-              <div className="h-8 w-px bg-white/30" />
-              <p className="text-lg font-medium text-white/90">Learning Library</p>
+      <SiteHeader />
+      <LibraryHero counts={counts} loading={loading} />
+
+      <main className="flex-1 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          {loading ? (
+            <div className="flex items-center justify-center py-20">
+              <Loader2 className="h-8 w-8 animate-spin text-rg-blue" aria-label="Loading resources" />
             </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-[#1D3E6E] to-[#1D3E6E]/90 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">Welcome to the RentalGuardian Learning Library</h2>
-          <p className="text-lg text-white/80 max-w-2xl mx-auto text-pretty">
-            Access training materials, product guides, and educational resources to help you 
-            get the most out of RentalGuardian services.
-          </p>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
-        {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-8 w-8 animate-spin text-[#3AAAE1]" />
-          </div>
-        ) : presentations.length === 0 ? (
-          <div className="text-center py-20 bg-card rounded-lg border border-border">
-            <div className="w-16 h-16 bg-[#3AAAE1]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <BookOpen className="h-8 w-8 text-[#3AAAE1]" />
+          ) : presentations.length === 0 ? (
+            <div className="text-center py-20 bg-rg-surface rounded-2xl border border-border">
+              <div className="w-16 h-16 bg-rg-blue/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <BookOpen className="h-8 w-8 text-rg-blue-ink" />
+              </div>
+              <h2 className="text-lg font-semibold text-foreground mb-2">No presentations yet</h2>
+              <p className="text-muted-foreground">
+                Check back soon for training materials and resources.
+              </p>
             </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">No presentations yet</h3>
-            <p className="text-muted-foreground">
-              Check back soon for training materials and resources.
-            </p>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-10">
-            {CATEGORIES.map((category) => {
-              const items = presentations
-                .filter((p) => (p.category ?? 'damage') === category.id)
-                .sort((a, b) => resolveOrder(a.title) - resolveOrder(b.title))
-              const CategoryIcon = CATEGORY_ICONS[category.id]
+          ) : (
+            <div className="flex flex-col gap-16">
+              {CATEGORIES.map((category) => {
+                const items = presentations
+                  .filter((p) => (p.category ?? 'damage') === category.id)
+                  .sort((a, b) => resolveOrder(a.title) - resolveOrder(b.title))
+                const CategoryIcon = CATEGORY_ICONS[category.id]
 
-              return (
-                <section key={category.id} aria-labelledby={`category-${category.id}`}>
-                  <div className="flex items-center gap-2 mb-1">
-                    <CategoryIcon className="h-5 w-5 text-[#3AAAE1]" />
-                    <h3
-                      id={`category-${category.id}`}
-                      className="text-xl font-semibold text-foreground"
+                return (
+                  <section
+                    key={category.id}
+                    id={`category-${category.id}`}
+                    aria-labelledby={`category-${category.id}-title`}
+                    className="scroll-mt-28"
+                  >
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-rg-blue to-rg-orange" aria-hidden="true" />
+                      <CategoryIcon className="h-4 w-4 text-rg-blue-ink" aria-hidden="true" />
+                      <span className="text-xs font-semibold uppercase tracking-widest text-rg-blue-ink">
+                        {items.length} {items.length === 1 ? 'Resource' : 'Resources'}
+                      </span>
+                    </div>
+                    <h2
+                      id={`category-${category.id}-title`}
+                      className="text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl"
                     >
                       {category.label}
-                    </h3>
-                    <span className="ml-2 px-2 py-0.5 text-xs font-medium bg-[#F5A623]/10 text-[#F5A623] rounded-full">
-                      {items.length} {items.length === 1 ? 'item' : 'items'}
-                    </span>
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-4 text-pretty">
-                    {category.description}
-                  </p>
+                    </h2>
+                    <p className="mt-3 mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty">
+                      {category.description}
+                    </p>
 
-                  {items.length === 0 ? (
-                    <div className="text-center py-10 bg-card rounded-lg border border-dashed border-border">
-                      <p className="text-sm text-muted-foreground">
-                        No resources in this category yet.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="grid gap-4">
-                      {items.map((presentation) => (
-                        <PresentationCard
-                          key={presentation.pathname}
-                          presentation={presentation}
-                          onClick={() => setSelectedPresentation(presentation)}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </section>
-              )
-            })}
-          </div>
-        )}
-
-        {/* Q&A Section */}
-        <div className="mt-12">
-          <QASection refreshTrigger={qaRefreshTrigger} />
+                    {items.length === 0 ? (
+                      <div className="text-center py-10 bg-rg-surface rounded-2xl border border-dashed border-input">
+                        <p className="text-sm text-muted-foreground">
+                          No resources in this category yet.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="grid gap-4 lg:grid-cols-2">
+                        {items.map((presentation) => (
+                          <PresentationCard
+                            key={presentation.pathname}
+                            presentation={presentation}
+                            onClick={() => setSelectedPresentation(presentation)}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                )
+              })}
+            </div>
+          )}
         </div>
 
-        {/* Contact Us Section */}
-        <section aria-labelledby="contact-us" className="mt-12">
-          <div className="bg-card rounded-lg border border-border p-8">
-            <h3 id="contact-us" className="text-xl font-semibold text-[#1D3E6E] mb-6">
-              Contact Us
-            </h3>
-            <div className="grid gap-6 sm:grid-cols-3">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 shrink-0 bg-[#3AAAE1]/10 rounded-full flex items-center justify-center">
-                  <MapPin className="h-5 w-5 text-[#3AAAE1]" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-foreground mb-1">Address</p>
-                  <address className="text-sm text-muted-foreground not-italic leading-relaxed">
-                    RentalGuardian
-                    <br />
-                    4605 Duke Drive #300
-                    <br />
-                    Mason, Ohio 45040
-                  </address>
-                </div>
-              </div>
+        <div className="bg-rg-surface">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col gap-10">
+            <div id="faq" className="scroll-mt-28">
+              <QASection refreshTrigger={qaRefreshTrigger} />
+            </div>
 
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 shrink-0 bg-[#3AAAE1]/10 rounded-full flex items-center justify-center">
-                  <Phone className="h-5 w-5 text-[#3AAAE1]" />
+            <section aria-labelledby="contact-us-title" id="contact-us" className="scroll-mt-28">
+              <div className="bg-card rounded-2xl border border-border p-8 shadow-sm">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-rg-blue to-rg-orange" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-widest text-rg-blue-ink">Get in touch</span>
                 </div>
-                <div>
-                  <p className="text-sm font-medium text-foreground mb-1">Support</p>
-                  <a
-                    href="tel:+18888855550"
-                    className="text-sm text-muted-foreground hover:text-[#3AAAE1] transition-colors"
-                  >
-                    (888) 885-5550
-                  </a>
-                </div>
-              </div>
+                <h2 id="contact-us-title" className="text-2xl font-bold tracking-tight text-foreground mb-8">
+                  Contact Us
+                </h2>
+                <div className="grid gap-6 sm:grid-cols-3">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 shrink-0 bg-rg-blue/10 rounded-full flex items-center justify-center">
+                      <MapPin className="h-5 w-5 text-rg-blue-ink" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground mb-1">Address</p>
+                      <address className="text-sm text-muted-foreground not-italic leading-relaxed">
+                        RentalGuardian
+                        <br />
+                        4605 Duke Drive #300
+                        <br />
+                        Mason, Ohio 45040
+                      </address>
+                    </div>
+                  </div>
 
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 shrink-0 bg-[#3AAAE1]/10 rounded-full flex items-center justify-center">
-                  <Mail className="h-5 w-5 text-[#3AAAE1]" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-foreground mb-1">Email</p>
-                  <div className="flex flex-col gap-1">
-                    <a
-                      href="mailto:Sales@rentalguardian.com"
-                      className="text-sm text-muted-foreground hover:text-[#3AAAE1] transition-colors"
-                    >
-                      Sales@rentalguardian.com
-                    </a>
-                    <a
-                      href="mailto:Support@rentalguardian.com"
-                      className="text-sm text-muted-foreground hover:text-[#3AAAE1] transition-colors"
-                    >
-                      Support@rentalguardian.com
-                    </a>
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 shrink-0 bg-rg-blue/10 rounded-full flex items-center justify-center">
+                      <Phone className="h-5 w-5 text-rg-blue-ink" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground mb-1">Support</p>
+                      <a
+                        href="tel:+18888855550"
+                        className="text-sm text-muted-foreground hover:text-rg-blue-ink transition-colors"
+                      >
+                        (888) 885-5550
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 shrink-0 bg-rg-blue/10 rounded-full flex items-center justify-center">
+                      <Mail className="h-5 w-5 text-rg-blue-ink" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground mb-1">Email</p>
+                      <div className="flex flex-col gap-1">
+                        <a
+                          href="mailto:Sales@rentalguardian.com"
+                          className="text-sm text-muted-foreground hover:text-rg-blue-ink transition-colors"
+                        >
+                          Sales@rentalguardian.com
+                        </a>
+                        <a
+                          href="mailto:Support@rentalguardian.com"
+                          className="text-sm text-muted-foreground hover:text-rg-blue-ink transition-colors"
+                        >
+                          Support@rentalguardian.com
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
           </div>
-        </section>
+        </div>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-[#1D3E6E] text-white py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center gap-4">
-            <img
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/RentalGuardian_Logo__Horizontal_White_BI-YrZrnDozzIs6EWlGh5FC05rHdFv4xH.png"
-              alt="RentalGuardian"
-              className="h-10 w-auto opacity-90"
-            />
-            <p className="text-white/50 text-xs leading-relaxed max-w-4xl text-center text-pretty">
-              RentalGuardian.com is an online service/support distribution platform, and is not a
-              licensed insurance agency, nor does it represent or sell insurance. This presentation
-              is not intended to be an offer to solicit or sell RentalGuardian.com Recommended
-              Platform Provider insurance programs in any jurisdiction where a RentalGuardian.com
-              Recommended Platform Provider or their Underwriter(s) are not authorized or where such
-              action would be unlawful. Only licensed insurance agents are qualified to evaluate the
-              adequacy of your coverage or provide detailed explanation of coverage provisions,
-              terms, and conditions. Products are offered by InsureStays (dba of Sandhills Insurance
-              Group), via the RentalGuardian.com software distribution platform. PN 16269113,
-              California License No.: 0M14453, Texas License No.: 2194106 &amp; 2205876.
-            </p>
-            <p className="text-white/60 text-sm">
-              &copy; {new Date().getFullYear()} RentalGuardian. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {selectedPresentation && (
         <PresentationViewer
