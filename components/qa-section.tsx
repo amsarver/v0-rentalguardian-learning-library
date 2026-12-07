@@ -48,18 +48,18 @@ export function QASection({ refreshTrigger }: QASectionProps) {
 
   if (loading) {
     return (
-      <section className="bg-white rounded-xl shadow-sm border border-border p-6">
+      <section className="bg-card rounded-2xl shadow-sm border border-border p-6 sm:p-8">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-[#F5A623]/10 rounded-lg flex items-center justify-center">
-            <HelpCircle className="h-5 w-5 text-[#F5A623]" />
+          <div className="w-10 h-10 bg-rg-orange/10 rounded-lg flex items-center justify-center">
+            <HelpCircle className="h-5 w-5 text-rg-orange-deep" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-[#1D3E6E]">Comprehensive FAQ Catalog</h2>
+            <h2 className="text-xl font-semibold text-rg-navy">Comprehensive FAQ Catalog</h2>
           </div>
         </div>
         <div className="flex items-center justify-center py-12">
           <div className="flex flex-col items-center gap-3">
-            <RefreshCw className="h-8 w-8 text-[#3AAAE1] animate-spin" />
+            <RefreshCw className="h-8 w-8 text-rg-blue-ink animate-spin" />
             <p className="text-muted-foreground">Analyzing presentations...</p>
           </div>
         </div>
@@ -69,14 +69,14 @@ export function QASection({ refreshTrigger }: QASectionProps) {
 
   if (error || questions.length === 0) {
     return (
-      <section className="bg-white rounded-xl shadow-sm border border-border p-6">
+      <section className="bg-card rounded-2xl shadow-sm border border-border p-6 sm:p-8">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#F5A623]/10 rounded-lg flex items-center justify-center">
-              <HelpCircle className="h-5 w-5 text-[#F5A623]" />
+            <div className="w-10 h-10 bg-rg-orange/10 rounded-lg flex items-center justify-center">
+              <HelpCircle className="h-5 w-5 text-rg-orange-deep" />
             </div>
             <div>
-              <h2 className="text-xl font-semibold text-[#1D3E6E]">Comprehensive FAQ Catalog</h2>
+              <h2 className="text-xl font-semibold text-rg-navy">Comprehensive FAQ Catalog</h2>
             </div>
           </div>
         </div>
@@ -89,14 +89,14 @@ export function QASection({ refreshTrigger }: QASectionProps) {
   }
 
   return (
-    <section className="bg-white rounded-xl shadow-sm border border-border p-6">
+    <section className="bg-card rounded-2xl shadow-sm border border-border p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#F5A623]/10 rounded-lg flex items-center justify-center">
-            <HelpCircle className="h-5 w-5 text-[#F5A623]" />
+          <div className="w-10 h-10 bg-rg-orange/10 rounded-lg flex items-center justify-center">
+            <HelpCircle className="h-5 w-5 text-rg-orange-deep" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-[#1D3E6E]">Comprehensive FAQ Catalog</h2>
+            <h2 className="text-xl font-semibold text-rg-navy">Comprehensive FAQ Catalog</h2>
             <p className="text-sm text-muted-foreground">
               {questions.length} questions from the Learning Library
             </p>
@@ -108,7 +108,7 @@ export function QASection({ refreshTrigger }: QASectionProps) {
               variant="outline"
               size="sm"
               onClick={fetchQuestions}
-              className="text-[#3AAAE1] border-[#3AAAE1] hover:bg-[#3AAAE1]/10"
+              className="text-rg-blue-ink border-rg-blue hover:bg-rg-blue/10"
             >
               <RefreshCw className="h-4 w-4 mr-2" />
               Refresh
@@ -119,7 +119,7 @@ export function QASection({ refreshTrigger }: QASectionProps) {
             onClick={() => setIsOpen((open) => !open)}
             aria-expanded={isOpen}
             aria-controls="faq-list"
-            className="bg-[#1D3E6E] text-white hover:bg-[#1D3E6E]/90"
+            className="bg-rg-navy text-white hover:bg-rg-navy/90"
           >
             {isOpen ? 'Hide FAQs' : 'Browse FAQs'}
             {isOpen ? (
@@ -142,11 +142,11 @@ export function QASection({ refreshTrigger }: QASectionProps) {
               onClick={() => toggleExpand(index)}
               className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50 transition-colors"
             >
-              <span className="font-medium text-[#1D3E6E] pr-4">{item.question}</span>
+              <span className="font-medium text-rg-navy pr-4">{item.question}</span>
               {expandedIndex === index ? (
-                <ChevronUp className="h-5 w-5 text-[#3AAAE1] flex-shrink-0" />
+                <ChevronUp className="h-5 w-5 text-rg-blue-ink flex-shrink-0" />
               ) : (
-                <ChevronDown className="h-5 w-5 text-[#3AAAE1] flex-shrink-0" />
+                <ChevronDown className="h-5 w-5 text-rg-blue-ink flex-shrink-0" />
               )}
             </button>
             {expandedIndex === index && (

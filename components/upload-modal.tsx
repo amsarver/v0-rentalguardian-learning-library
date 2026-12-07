@@ -37,9 +37,9 @@ export function UploadModal({ isOpen, onClose, onUploadSuccess }: UploadModalPro
   const getFileIcon = (f: File) => {
     const fileName = f.name.toLowerCase()
     if (fileName.endsWith('.ppt') || fileName.endsWith('.pptx')) {
-      return <Presentation className="h-8 w-8 text-[#F5A623]" />
+      return <Presentation className="h-8 w-8 text-rg-orange-deep" />
     }
-    return <FileText className="h-8 w-8 text-[#3AAAE1]" />
+    return <FileText className="h-8 w-8 text-rg-blue-ink" />
   }
 
   const handleDrag = useCallback((e: React.DragEvent) => {
@@ -161,7 +161,7 @@ export function UploadModal({ isOpen, onClose, onUploadSuccess }: UploadModalPro
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
       <div className="bg-card w-full max-w-lg rounded-lg p-6 shadow-xl mx-4">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-semibold text-[#1D3E6E]">Upload Presentation</h2>
+          <h2 className="text-xl font-semibold text-rg-navy">Upload Presentation</h2>
           <button
             onClick={handleClose}
             className="text-muted-foreground hover:text-foreground transition-colors"
@@ -173,8 +173,8 @@ export function UploadModal({ isOpen, onClose, onUploadSuccess }: UploadModalPro
         <div
           className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
             dragActive
-              ? 'border-[#3AAAE1] bg-[#3AAAE1]/5'
-              : 'border-border hover:border-[#3AAAE1]/50'
+              ? 'border-rg-blue bg-rg-blue/5'
+              : 'border-border hover:border-rg-blue/50'
           }`}
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}
@@ -199,10 +199,10 @@ export function UploadModal({ isOpen, onClose, onUploadSuccess }: UploadModalPro
             </div>
           ) : (
             <>
-              <Upload className="h-12 w-12 text-[#3AAAE1] mx-auto mb-4" />
+              <Upload className="h-12 w-12 text-rg-blue-ink mx-auto mb-4" />
               <p className="text-foreground mb-2">
                 Drag and drop your file here, or{' '}
-                <label className="text-[#3AAAE1] cursor-pointer hover:underline">
+                <label className="text-rg-blue-ink cursor-pointer hover:underline">
                   browse
                   <input
                     type="file"
@@ -229,7 +229,7 @@ export function UploadModal({ isOpen, onClose, onUploadSuccess }: UploadModalPro
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as CategoryId)}
-              className="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-[#3AAAE1]"
+              className="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-rg-blue"
             >
               {CATEGORIES.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -247,7 +247,7 @@ export function UploadModal({ isOpen, onClose, onUploadSuccess }: UploadModalPro
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Presentation title"
-              className="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-[#3AAAE1]"
+              className="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-rg-blue"
             />
           </div>
           <div>
@@ -259,7 +259,7 @@ export function UploadModal({ isOpen, onClose, onUploadSuccess }: UploadModalPro
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Brief description of the presentation"
               rows={3}
-              className="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-[#3AAAE1] resize-none"
+              className="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-rg-blue resize-none"
             />
           </div>
         </div>
@@ -275,7 +275,7 @@ export function UploadModal({ isOpen, onClose, onUploadSuccess }: UploadModalPro
           <Button
             onClick={handleUpload}
             disabled={!file || uploading}
-            className="bg-[#1D3E6E] hover:bg-[#1D3E6E]/90 text-white"
+            className="bg-rg-navy hover:bg-rg-navy/90 text-white"
           >
             {uploading ? (
               <>

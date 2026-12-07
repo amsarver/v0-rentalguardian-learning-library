@@ -1,6 +1,13 @@
 import { Analytics } from '@vercel/analytics/next'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { Urbanist } from 'next/font/google'
 import './globals.css'
+
+const urbanist = Urbanist({ subsets: ['latin'], variable: '--font-urbanist' })
+
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
+}
 
 export const metadata: Metadata = {
   title: 'Learning Library | RentalGuardian',
@@ -31,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
+    <html lang="en" className={`${urbanist.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

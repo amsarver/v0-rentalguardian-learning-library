@@ -59,9 +59,9 @@ export function PresentationViewer({ url, title, fileType, onClose }: Presentati
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#1D3E6E]/95 flex flex-col">
+    <div className="fixed inset-0 z-50 bg-rg-navy/95 flex flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-[#1D3E6E] border-b border-white/10">
+      <div className="flex items-center justify-between px-4 py-3 bg-rg-navy border-b border-white/10">
         <h2 className="text-lg font-semibold text-white truncate max-w-[50%]">{title}</h2>
         <div className="flex items-center gap-2">
           {!isLink && (
@@ -91,8 +91,8 @@ export function PresentationViewer({ url, title, fileType, onClose }: Presentati
         {/* Loading indicator */}
         {loading && (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-100 z-20">
-            <div className="flex flex-col items-center gap-3 text-[#1D3E6E]">
-              <Loader2 className="h-8 w-8 animate-spin text-[#3AAAE1]" />
+            <div className="flex flex-col items-center gap-3 text-rg-navy">
+              <Loader2 className="h-8 w-8 animate-spin text-rg-blue-ink" />
               <p>Loading presentation...</p>
             </div>
           </div>
@@ -101,11 +101,11 @@ export function PresentationViewer({ url, title, fileType, onClose }: Presentati
         {/* Error state */}
         {error && (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-100 z-20">
-            <div className="flex flex-col items-center gap-4 text-[#1D3E6E] p-8 text-center max-w-md">
+            <div className="flex flex-col items-center gap-4 text-rg-navy p-8 text-center max-w-md">
               <p className="text-lg">{error}</p>
               <Button
                 onClick={handleDownload}
-                className="bg-[#3AAAE1] hover:bg-[#2d8ab8] text-white gap-2"
+                className="bg-rg-blue hover:bg-rg-blue-ink text-white gap-2"
               >
                 <Download className="h-4 w-4" />
                 Download Presentation
@@ -131,7 +131,7 @@ export function PresentationViewer({ url, title, fileType, onClose }: Presentati
       </div>
 
       {/* Footer */}
-      <div className="px-4 py-3 bg-[#1D3E6E] border-t border-white/10">
+      <div className="px-4 py-3 bg-rg-navy border-t border-white/10">
         <p className="text-xs text-white/50 text-center">
           RentalGuardian Learning Library
         </p>
